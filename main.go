@@ -2,23 +2,16 @@ package main
 
 import (
 	"fmt"
+	"log"
+	"net/http"
 
-	"github.com/giovanniSba/raft-kv-store.git/store"
+	"github.com/giovanniSba/raft-kv-store.git/api"
 )
 
 func main() {
-	store := store.NewStore()
-	store.Put("nome", "Giovanni")
+	srv := api.NewServer()
+	mux := srv.Mux()
 
-	result := store.Delete("nome")
-	if result {
-		fmt.Println("Valore eliminato con successo")
-	}
-
-	s, error := store.Get("nome")
-	if error != nil {
-		fmt.Println(error.Error())
-	}
-
-	fmt.Println("Ottenuto: ", s)
+	fmt.Println("Listening...")
+	log.Fatal(http.ListenAndServe(":8080", mux))
 }

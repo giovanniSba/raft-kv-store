@@ -13,6 +13,7 @@ func NewStore() *Store {
 	}
 }
 
+// get an element from the store
 func (s Store) Get(key string) (any, error) {
 	val, ok := s.items[key]
 	if !ok {
@@ -22,17 +23,19 @@ func (s Store) Get(key string) (any, error) {
 	return val, nil
 }
 
+// insert an element into the store
 func (s Store) Put(key string, value any) {
 	s.items[key] = value
 }
 
-func (s Store) Delete(key string) bool {
+// delete an element from store, if it exists
+func (s Store) Delete(key string) error {
 	_, ok := s.items[key]
 	if !ok {
 		// the key doesn't exist
-		return false
+		return fmt.Errorf("%w: %s", ErrNotFound, key)
 	}
 
 	delete(s.items, key)
-	return true
+	return nil
 }
