@@ -57,8 +57,7 @@ func (s *Server) handleDelete(w http.ResponseWriter, r *http.Request) {
 	key := r.PathValue("key")
 
 	if err := s.store.Delete(key); err != nil { // with this syntax, the code before ; got executed before the if condition. 'err' scope remain restricted to the if scope
-		http.Error(w, err.Error(), http.StatusNotFound)
-
+		log.Printf("error: %s", err.Error())
 		switch { // handle different kind of errors
 		case errors.Is(err, store.ErrNotFound):
 			http.Error(w, err.Error(), http.StatusNotFound)
