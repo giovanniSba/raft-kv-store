@@ -26,11 +26,11 @@ type VoteRequest struct {
 	// cadidate's term
 	Term uint64 `protobuf:"varint,1,opt,name=term,proto3" json:"term,omitempty"`
 	// candidate requesting vote
-	CandidateId int32 `protobuf:"varint,2,opt,name=candidateId,proto3" json:"candidateId,omitempty"`
+	CandidateId string `protobuf:"bytes,2,opt,name=candidateId,proto3" json:"candidateId,omitempty"`
 	// index of candidate's last log entry
-	LastLogIndex uint32 `protobuf:"varint,3,opt,name=lastLogIndex,proto3" json:"lastLogIndex,omitempty"`
+	LastLogIndex uint64 `protobuf:"varint,3,opt,name=lastLogIndex,proto3" json:"lastLogIndex,omitempty"`
 	// term of candidate's last log entry
-	LastLogTerm   uint32 `protobuf:"varint,4,opt,name=lastLogTerm,proto3" json:"lastLogTerm,omitempty"`
+	LastLogTerm   uint64 `protobuf:"varint,4,opt,name=lastLogTerm,proto3" json:"lastLogTerm,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -72,21 +72,21 @@ func (x *VoteRequest) GetTerm() uint64 {
 	return 0
 }
 
-func (x *VoteRequest) GetCandidateId() int32 {
+func (x *VoteRequest) GetCandidateId() string {
 	if x != nil {
 		return x.CandidateId
 	}
-	return 0
+	return ""
 }
 
-func (x *VoteRequest) GetLastLogIndex() uint32 {
+func (x *VoteRequest) GetLastLogIndex() uint64 {
 	if x != nil {
 		return x.LastLogIndex
 	}
 	return 0
 }
 
-func (x *VoteRequest) GetLastLogTerm() uint32 {
+func (x *VoteRequest) GetLastLogTerm() uint64 {
 	if x != nil {
 		return x.LastLogTerm
 	}
@@ -152,15 +152,15 @@ type AppendEntriesRequest struct {
 	// leader's term
 	Term uint64 `protobuf:"varint,1,opt,name=term,proto3" json:"term,omitempty"`
 	// so follwer can redirect client
-	LeaderId int32 `protobuf:"varint,2,opt,name=leaderId,proto3" json:"leaderId,omitempty"`
+	LeaderId string `protobuf:"bytes,2,opt,name=leaderId,proto3" json:"leaderId,omitempty"`
 	// index of log entry immediately preceding new ones
-	PrevLogIndex uint32 `protobuf:"varint,3,opt,name=prevLogIndex,proto3" json:"prevLogIndex,omitempty"`
+	PrevLogIndex uint64 `protobuf:"varint,3,opt,name=prevLogIndex,proto3" json:"prevLogIndex,omitempty"`
 	// term of PrevLogIndex entry
-	PrevLogTerm uint32 `protobuf:"varint,4,opt,name=prevLogTerm,proto3" json:"prevLogTerm,omitempty"`
+	PrevLogTerm uint64 `protobuf:"varint,4,opt,name=prevLogTerm,proto3" json:"prevLogTerm,omitempty"`
 	// log entries to store (empty if heartbeat)
 	Entries []string `protobuf:"bytes,5,rep,name=entries,proto3" json:"entries,omitempty"`
 	// leader's commit index
-	LeaderCommit  uint32 `protobuf:"varint,6,opt,name=leaderCommit,proto3" json:"leaderCommit,omitempty"`
+	LeaderCommit  uint64 `protobuf:"varint,6,opt,name=leaderCommit,proto3" json:"leaderCommit,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -202,21 +202,21 @@ func (x *AppendEntriesRequest) GetTerm() uint64 {
 	return 0
 }
 
-func (x *AppendEntriesRequest) GetLeaderId() int32 {
+func (x *AppendEntriesRequest) GetLeaderId() string {
 	if x != nil {
 		return x.LeaderId
 	}
-	return 0
+	return ""
 }
 
-func (x *AppendEntriesRequest) GetPrevLogIndex() uint32 {
+func (x *AppendEntriesRequest) GetPrevLogIndex() uint64 {
 	if x != nil {
 		return x.PrevLogIndex
 	}
 	return 0
 }
 
-func (x *AppendEntriesRequest) GetPrevLogTerm() uint32 {
+func (x *AppendEntriesRequest) GetPrevLogTerm() uint64 {
 	if x != nil {
 		return x.PrevLogTerm
 	}
@@ -230,7 +230,7 @@ func (x *AppendEntriesRequest) GetEntries() []string {
 	return nil
 }
 
-func (x *AppendEntriesRequest) GetLeaderCommit() uint32 {
+func (x *AppendEntriesRequest) GetLeaderCommit() uint64 {
 	if x != nil {
 		return x.LeaderCommit
 	}
@@ -298,19 +298,19 @@ const file_service_proto_rawDesc = "" +
 	"\rservice.proto\"\x89\x01\n" +
 	"\vVoteRequest\x12\x12\n" +
 	"\x04term\x18\x01 \x01(\x04R\x04term\x12 \n" +
-	"\vcandidateId\x18\x02 \x01(\x05R\vcandidateId\x12\"\n" +
-	"\flastLogIndex\x18\x03 \x01(\rR\flastLogIndex\x12 \n" +
-	"\vlastLogTerm\x18\x04 \x01(\rR\vlastLogTerm\"D\n" +
+	"\vcandidateId\x18\x02 \x01(\tR\vcandidateId\x12\"\n" +
+	"\flastLogIndex\x18\x03 \x01(\x04R\flastLogIndex\x12 \n" +
+	"\vlastLogTerm\x18\x04 \x01(\x04R\vlastLogTerm\"D\n" +
 	"\fVoteResponse\x12\x12\n" +
 	"\x04term\x18\x01 \x01(\x04R\x04term\x12 \n" +
 	"\vvoteGranted\x18\x02 \x01(\bR\vvoteGranted\"\xca\x01\n" +
 	"\x14AppendEntriesRequest\x12\x12\n" +
 	"\x04term\x18\x01 \x01(\x04R\x04term\x12\x1a\n" +
-	"\bleaderId\x18\x02 \x01(\x05R\bleaderId\x12\"\n" +
-	"\fprevLogIndex\x18\x03 \x01(\rR\fprevLogIndex\x12 \n" +
-	"\vprevLogTerm\x18\x04 \x01(\rR\vprevLogTerm\x12\x18\n" +
+	"\bleaderId\x18\x02 \x01(\tR\bleaderId\x12\"\n" +
+	"\fprevLogIndex\x18\x03 \x01(\x04R\fprevLogIndex\x12 \n" +
+	"\vprevLogTerm\x18\x04 \x01(\x04R\vprevLogTerm\x12\x18\n" +
 	"\aentries\x18\x05 \x03(\tR\aentries\x12\"\n" +
-	"\fleaderCommit\x18\x06 \x01(\rR\fleaderCommit\"E\n" +
+	"\fleaderCommit\x18\x06 \x01(\x04R\fleaderCommit\"E\n" +
 	"\x15AppendEntriesResponse\x12\x12\n" +
 	"\x04term\x18\x01 \x01(\x04R\x04term\x12\x18\n" +
 	"\asuccess\x18\x02 \x01(\bR\asuccess2}\n" +
