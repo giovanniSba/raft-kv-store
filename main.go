@@ -1,6 +1,7 @@
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"log"
 
@@ -17,5 +18,7 @@ func main() {
 	if err != nil {
 		log.Fatal("Error: ", err.Error(), "\n")
 	}
-	fmt.Println(loadedNodes)
+
+	bytes, _ := json.MarshalIndent(loadedNodes, "\t", "\t")
+	fmt.Println(string(bytes))
 }

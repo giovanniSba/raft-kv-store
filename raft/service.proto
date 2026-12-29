@@ -1,0 +1,54 @@
+service RaftService{
+    rpc RequestVote(VoteRequest) returns (VoteResponse)
+    rpc AppendEntries(
+}
+
+message VoteRequest{
+    // cadidate's term
+    uint64 term;
+
+    // candidate requesting vote
+    int32 candidateId;
+
+    // index of candidate's last log entry
+    uint32 lastLogIndex;
+
+    // term of candidate's last log entry
+    uint32 lastLogTerm;
+}
+
+message VoteResponse{
+    // currentTerm, for candidate to update itself
+    uint64 term;
+
+    // true means candidate received vote
+    bool voteGranted;
+}
+
+message AppendEntriesRequest{
+    // leader's term
+    uint64 term;
+
+    // so follwer can redirect client
+    int32 leaderId;
+
+    // index of log entry immediately preceding new ones
+    uint32 prevLogIndex;
+
+    // term of PrevLogIndex entry
+    uint32 prevLogTerm;
+
+    // log entries to store (empty if heartbeat)
+    repeated string entries;
+
+    // leader's commit index
+    uint32 leaderCommit
+}
+
+message AppendEntriesResponse{
+    // for leader to update the term
+    uint64 term;
+
+    // true if follower container entry matching prevLogIndex and prevLogTerm
+    bool success;
+}
